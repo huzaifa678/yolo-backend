@@ -1,5 +1,6 @@
-from typing import List, Literal
+from typing import List, Optional
 from pydantic import BaseModel
 
 class DetectResponse(BaseModel):
-    detected_categories: List[Literal["person", "cat", "dog", "car"]]
+    detected_categories: List[int]
+    result: Optional[str] = None

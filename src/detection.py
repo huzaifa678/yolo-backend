@@ -100,7 +100,7 @@ def run_inference(image_bytes: bytes) -> List[str]:
     return labels
 
 
-def filter_by_category(labels: List[str], category: str) -> List[str]:
+def filter_by_category(labels: List[str], category: str) -> List[int]:
     """
     This function takes the predicted labels and the input category and filters the labels by that category.
 
@@ -125,19 +125,23 @@ def filter_by_category(labels: List[str], category: str) -> List[str]:
     returns ["person"]
     """
 
+    filtered = []
+
     if category in CATEGORY_MAP:
-        filtered = [
+        labels = [
             label for label in labels if label in CATEGORY_MAP[category]
         ]
     else:
-        filtered = [
+        labels = [
             label for label in labels if label == category
         ]
 
     logger.info(
         "Filtering done. Category='%s', matched=%d",
         category,
-        len(filtered)
+        len(labels)
     )
+
+    filtered.append(len(labels))
 
     return filtered

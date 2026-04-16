@@ -53,12 +53,20 @@ async def detect_objects(
 
     filtered_labels = filter_by_category(labels, categories)
 
+    if not filtered_labels or filtered_labels[0] == 0:
+        logger.info("No matched object found based on the image.")
+        return DetectResponse(
+            detected_categories=[0],
+            result="no matches found"
+        )
+
     logger.info(
         "Request completed: filename=%s, detected=%d",
         image.filename,
-        len(filtered_labels)
+        filtered_labels[0]
     )
 
     return DetectResponse(
-        detected_categories=filtered_labels
+        detected_categories=filtered_labels,
+        result="matches are found"
     )
