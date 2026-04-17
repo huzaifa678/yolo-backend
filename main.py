@@ -1,6 +1,10 @@
+import base64
+import io
 import os
 import sys
 from typing import Literal
+
+from fastapi.responses import StreamingResponse
 
 from src.model import DetectResponse
 
@@ -43,7 +47,7 @@ async def detect_objects(
     contents = await image.read()
 
     try:
-        labels = run_inference(contents)
+        labels, img_bytes = run_inference(contents)
     except ValueError as exc:
         logger.error("Inference failed: %s", str(exc))
         raise HTTPException(
@@ -66,7 +70,10 @@ async def detect_objects(
         filtered_labels[0]
     )
 
+    base64_encoded = base64.b64encode(img_bytes).decode('utf-8')
+
     return DetectResponse(
         detected_categories=filtered_labels,
-        result="matches are found"
+        result="matches are found",
+        image=base64_encoded
     )
